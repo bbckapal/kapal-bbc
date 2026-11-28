@@ -22,7 +22,7 @@
     try{localStorage.setItem(K,h)}catch(e){}
     return h;
   });
-  if(c&&c.indexOf("<html")>-1){show(c);f.catch(function(){});}
+  if(c&&c.indexOf("<html")>-1){f.catch(function(){});if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){show(c)});else show(c);}
   else f.then(show).catch(gagal);
 })();
 </script>
