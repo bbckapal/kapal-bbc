@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapal BBC</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#fff;color:#7a0e12;text-align:center}.s{width:44px;height:44px;border:5px solid #fde9e5;border-top-color:#e02226;border-radius:50%;margin:0 auto 14px;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}a{color:#b3161c}</style>
+</head>
+<body>
+<div id="m"><div class="s"></div><p>Kapal BBC sedang belayar… Memuatkan.</p></div>
+<script>
+(function(){
+  var U="https://script.google.com/macros/s/AKfycbyIsi2YYEsp6PSn7TWxGApMCYWJJLql1GuUYvWkZBGLTqKdaqA3Y3xIDeBy7TlhrT6e2w/exec";
+  function gagal(){document.getElementById("m").innerHTML='<p>Tak dapat memuatkan Kapal BBC. Semak internet, kemudian <a href="">cuba lagi</a>.</p>';}
+  fetch(U+"?raw=1",{credentials:"omit"}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(h){
+    if(h.indexOf("<html")<0)throw 0;
+    document.open();document.write(h);document.close();
+  }).catch(gagal);
+})();
+</script>
+</body>
+</html>
